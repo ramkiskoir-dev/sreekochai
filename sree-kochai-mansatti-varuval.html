@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Sree Kochai Mansatti Varuval — Authentic South Indian & Chettinad Non-Veg Restaurant. Taste the tradition."/>
+<meta name="keywords" content="mansatti varuval, chettinad, south indian restaurant, non-veg, kochi, tamil food"/>
+<title>Sree Kochai Mansatti Varuval — Taste the Tradition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════
+   ROOT & RESET
+══════════════════════════════════════ */
+:root {
+  --yellow:        #F5C518;
+  --yellow-deep:   #E0A800;
+  --yellow-pale:   #FFF8DC;
+  --red:           #C0392B;
+  --red-bright:    #E74C3C;
+  --burgundy:      #6D1A2A;
+  --burgundy-dark: #4A0F1C;
+  --burgundy-mid:  #8B2538;
+  --bg-dark:       #1A0A0D;
+  --bg-card:       #220E12;
+  --bg-card2:      #2D1218;
+  --text-light:    #FAF3E0;
+  --text-warm:     #D4B896;
+  --text-muted:    #8A6E5A;
+  --border:        rgba(245,197,24,0.12);
+  --border-hover:  rgba(245,197,24,0.35);
+  --glass:         rgba(34,14,18,0.75);
+  --shadow-gold:   0 0 60px rgba(245,197,24,0.08);
+  --shadow-card:   0 20px 60px rgba(0,0,0,0.6);
+  --radius:        16px;
+  --radius-lg:     24px;
+  --nav-h:         76px;
+  --font-display:  'Playfair Display', Georgia, serif;
+  --font-body:     'DM Sans', sans-serif;
+  --ease:          cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg-dark);
+  color:var(--text-light);
+  font-family:var(--font-body);
+  font-weight:400;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg-dark)}
+::-webkit-scrollbar-thumb{background:var(--yellow);border-radius:3px}
+
+/* ══════════════════════════════════════
+   LOADER
+══════════════════════════════════════ */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg-dark);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:24px;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-bowl{font-size:3.5rem;animation:bowlSpin 1.2s ease-in-out infinite alternate}
+@keyframes bowlSpin{from{transform:rotate(-8deg) scale(0.95)}to{transform:rotate(8deg) scale(1.05)}}
+.loader-name{
+  font-family:var(--font-display);font-size:1.3rem;
+  letter-spacing:0.08em;color:var(--yellow);text-align:center;
+  animation:namePulse 1.4s ease-in-out infinite;
+}
+@keyframes namePulse{0%,100%{opacity:.6}50%{opacity:1}}
+.loader-bar-wrap{width:160px;height:2px;background:rgba(245,197,24,.15);border-radius:2px;overflow:hidden}
+.loader-bar{height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--red));animation:barFill 1.3s ease forwards}
+@keyframes barFill{to{width:100%}}
+
+/* ══════════════════════════════════════
+   UTILITIES
+══════════════════════════════════════ */
+.container{max-width:1200px;margin:0 auto;padding:0 32px}
+.section{padding:110px 0;position:relative}
+.section-label{
+  font-size:.7rem;font-weight:500;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--yellow);
+  margin-bottom:14px;display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'';width:28px;height:1px;background:var(--yellow);flex-shrink:0}
+.section-title{
+  font-family:var(--font-display);
+  font-size:clamp(2.2rem,4vw,3.4rem);
+  font-weight:700;line-height:1.15;
+  color:var(--text-light);margin-bottom:18px;
+}
+.section-title em{font-style:italic;color:var(--yellow)}
+.section-title .red-text{color:var(--red-bright)}
+.section-sub{font-size:1rem;color:var(--text-warm);max-width:500px;line-height:1.85}
+
+/* Reveal animations */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-36px);transition:opacity .8s ease,transform .8s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(36px);transition:opacity .8s ease,transform .8s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 34px;border-radius:50px;
+  font-family:var(--font-body);font-size:.875rem;
+  font-weight:500;letter-spacing:.06em;
+  cursor:pointer;border:none;transition:all .4s var(--ease);
+  position:relative;overflow:hidden;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--yellow),var(--yellow-deep));
+  color:#1A0A0D;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--red-bright),var(--red));
+  opacity:0;transition:opacity .4s ease;
+}
+.btn-primary:hover::before{opacity:1}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(245,197,24,.3);color:#fff}
+.btn-primary span,.btn-primary svg{position:relative;z-index:1}
+
+.btn-outline{
+  background:transparent;color:var(--text-light);
+  border:1.5px solid rgba(245,197,24,.35);
+}
+.btn-outline:hover{
+  background:rgba(245,197,24,.08);border-color:var(--yellow);
+  color:var(--yellow);transform:translateY(-3px);
+}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:30px;right:30px;z-index:2000;
+  background:var(--bg-card2);border:1px solid rgba(245,197,24,.25);
+  border-radius:var(--radius);padding:14px 22px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:var(--shadow-card);
+  transform:translateX(130%);transition:transform .5s cubic-bezier(.34,1.56,.64,1);
+  font-size:.875rem;color:var(--text-light);
+}
+.toast.show{transform:translateX(0)}
+
+/* Back-top */
+#back-top{
+  position:fixed;bottom:30px;right:30px;z-index:500;
+  width:44px;height:44px;border-radius:12px;
+  background:var(--bg-card2);border:1px solid var(--border);
+  color:var(--yellow);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .4s var(--ease);
+  opacity:0;visibility:hidden;font-size:1.1rem;
+}
+#back-top.visible{opacity:1;visibility:visible}
+#back-top:hover{background:rgba(245,197,24,.12);border-color:var(--border-hover);transform:translateY(-4px)}
+
+/* ══════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--nav-h);display:flex;align-items:center;
+  transition:background .5s ease,box-shadow .5s ease;
+}
+#navbar.scrolled{
+  background:rgba(26,10,13,.92);
+  backdrop-filter:blur(24px) saturate(1.3);
+  box-shadow:0 1px 0 var(--border),0 8px 32px rgba(0,0,0,.5);
+}
+.nav-inner{
+  width:100%;max-width:1200px;margin:0 auto;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo-icon{font-size:1.6rem}
+.nav-logo-text{
+  font-family:var(--font-display);font-size:1.15rem;
+  font-weight:700;line-height:1.1;
+  color:var(--text-light);
+}
+.nav-logo-text span{color:var(--yellow);display:block;font-size:.72rem;font-weight:400;letter-spacing:.1em;font-style:italic;font-family:var(--font-body)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{
+  font-size:.78rem;font-weight:400;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text-warm);
+  transition:color .3s ease;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:1px;background:var(--yellow);transition:width .3s ease;
+}
+.nav-links a:hover{color:var(--yellow)}
+.nav-links a:hover::after{width:100%}
+.nav-reserve{padding:10px 22px!important;font-size:.74rem!important}
+
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;padding:4px;background:none;border:none;
+}
+.hamburger span{
+  display:block;width:24px;height:1.5px;
+  background:var(--text-light);transition:all .4s var(--ease);transform-origin:center;
+}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+.mobile-nav{
+  position:fixed;top:var(--nav-h);left:0;right:0;
+  background:rgba(26,10,13,.97);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);padding:28px 32px;
+  display:flex;flex-direction:column;gap:20px;
+  transform:translateY(-120%);transition:transform .5s var(--ease);z-index:999;
+}
+.mobile-nav.open{transform:translateY(0)}
+.mobile-nav a{
+  font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text-warm);transition:color .3s ease;
+  border-bottom:1px solid var(--border);padding-bottom:14px;
+}
+.mobile-nav a:hover{color:var(--yellow)}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;padding-top:var(--nav-h);
+}
+
+/* Rich layered background */
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 90% 60% at 60% 40%,rgba(109,26,42,.45) 0%,transparent 55%),
+    radial-gradient(ellipse 70% 50% at 20% 70%,rgba(192,57,43,.12) 0%,transparent 50%),
+    radial-gradient(ellipse 50% 40% at 85% 80%,rgba(245,197,24,.07) 0%,transparent 50%),
+    linear-gradient(160deg,#1A0A0D 0%,#220E12 45%,#2D1218 100%);
+}
+
+/* Spice pattern texture */
+.hero-pattern{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle 1px at center,rgba(245,197,24,.08) 0%,transparent 50%);
+  background-size:36px 36px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 20%,transparent 75%);
+}
+
+/* Floating spice orbs */
+.spice-orb{
+  position:absolute;border-radius:50%;
+  pointer-events:none;filter:blur(70px);
+}
+.orb-a{
+  width:480px;height:480px;top:-80px;right:-80px;
+  background:radial-gradient(circle,rgba(109,26,42,.35) 0%,transparent 70%);
+  animation:orbDrift 9s ease-in-out infinite;
+}
+.orb-b{
+  width:360px;height:360px;bottom:-60px;left:5%;
+  background:radial-gradient(circle,rgba(192,57,43,.15) 0%,transparent 70%);
+  animation:orbDrift 7s ease-in-out infinite reverse;
+}
+.orb-c{
+  width:280px;height:280px;top:35%;right:22%;
+  background:radial-gradient(circle,rgba(245,197,24,.06) 0%,transparent 70%);
+  animation:orbDrift 11s ease-in-out infinite;
+}
+@keyframes orbDrift{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.04)}}
+
+.hero-content{
+  position:relative;z-index:1;
+  max-width:1200px;margin:0 auto;padding:0 32px;
+  display:grid;grid-template-columns:1fr 1fr;gap:72px;
+  align-items:center;width:100%;
+}
+
+.hero-text{}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.22);
+  border-radius:50px;padding:8px 18px;
+  font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:28px;
+  animation:fadeD .8s ease both;
+}
+.hero-badge-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--yellow);animation:blink 2s ease infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+.hero-headline{
+  font-family:var(--font-display);
+  font-size:clamp(2.8rem,5.5vw,5rem);
+  font-weight:800;line-height:1.06;
+  color:var(--text-light);margin-bottom:24px;
+  animation:fadeD .8s .1s ease both;
+}
+.hero-headline .line-yellow{color:var(--yellow);font-style:italic;display:block}
+.hero-headline .line-red{color:var(--red-bright);display:block}
+.hero-tagline{
+  font-size:1.05rem;color:var(--text-warm);
+  line-height:1.85;margin-bottom:36px;max-width:430px;
+  animation:fadeD .8s .2s ease both;
+}
+.hero-spices{
+  display:flex;gap:12px;margin-bottom:36px;flex-wrap:wrap;
+  animation:fadeD .8s .25s ease both;
+}
+.spice-tag{
+  background:rgba(109,26,42,.3);border:1px solid rgba(109,26,42,.5);
+  border-radius:50px;padding:6px 14px;
+  font-size:.72rem;letter-spacing:.1em;color:var(--text-warm);
+}
+.hero-actions{
+  display:flex;flex-wrap:wrap;gap:14px;
+  animation:fadeD .8s .3s ease both;
+}
+
+/* Hero visual panel */
+.hero-visual{
+  position:relative;
+  animation:fadeR 1s .25s ease both;
+}
+.hero-plate-card{
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--radius-lg);
+  padding:32px;
+  backdrop-filter:blur(20px);
+  box-shadow:var(--shadow-card),inset 0 1px 0 rgba(255,255,255,.04);
+  position:relative;overflow:hidden;
+}
+.hero-plate-card::before{
+  content:'';
+  position:absolute;top:0;left:28px;right:28px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(245,197,24,.45),transparent);
+}
+.plate-emoji-row{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:22px;
+}
+.plate-big-emoji{font-size:4rem;line-height:1;filter:drop-shadow(0 4px 16px rgba(245,197,24,.2))}
+.plate-badge-live{
+  background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.3);
+  border-radius:50px;padding:6px 12px;
+  font-size:.68rem;color:#ff8a80;letter-spacing:.1em;
+  display:flex;align-items:center;gap:6px;
+}
+.plate-badge-live::before{content:'';width:6px;height:6px;border-radius:50%;background:#ff8a80;animation:blink 1.5s ease infinite}
+.menu-preview{display:flex;flex-direction:column;gap:12px}
+.menu-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);
+  border-radius:10px;transition:all .3s ease;
+}
+.menu-item:hover{background:rgba(245,197,24,.05);border-color:rgba(245,197,24,.15)}
+.menu-item-left{display:flex;align-items:center;gap:10px}
+.menu-icon{font-size:1.25rem}
+.menu-name{font-size:.85rem;font-weight:500;color:var(--text-light)}
+.menu-sub{font-size:.7rem;color:var(--text-muted)}
+.menu-price{
+  font-family:var(--font-display);font-size:1.1rem;
+  font-weight:700;color:var(--yellow);
+}
+.menu-divider{
+  border:none;border-top:1px solid var(--border);
+  margin:14px 0;
+}
+.plate-footer-row{
+  display:flex;justify-content:space-between;align-items:center;
+}
+.plate-rating{display:flex;align-items:center;gap:6px}
+.stars-mini{color:var(--yellow);font-size:.85rem}
+.rating-num{font-size:.78rem;color:var(--text-muted)}
+.plate-orders{font-size:.72rem;color:var(--text-muted)}
+
+/* Floating mini cards on visual */
+.float-card{
+  position:absolute;background:var(--glass);
+  border:1px solid rgba(255,255,255,.07);
+  backdrop-filter:blur(20px);border-radius:var(--radius);
+  padding:14px 18px;box-shadow:var(--shadow-card);
+}
+.float-card-1{top:-26px;left:-32px;animation:fc1 5s ease-in-out infinite}
+.float-card-2{bottom:-24px;right:-30px;animation:fc2 6s ease-in-out infinite}
+@keyframes fc1{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes fc2{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+.fc-icon{font-size:1.2rem;margin-bottom:5px}
+.fc-num{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--text-light);line-height:1}
+.fc-txt{font-size:.62rem;color:var(--text-muted);letter-spacing:.06em;margin-top:2px}
+
+/* Scroll hint */
+.scroll-hint{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  animation:fadeD 1s .7s ease both;
+}
+.scroll-hint span{font-size:.6rem;letter-spacing:.22em;color:var(--text-muted);text-transform:uppercase}
+.scroll-line{
+  width:1px;height:44px;
+  background:linear-gradient(180deg,var(--yellow) 0%,transparent 100%);
+  animation:scrollDrop 1.6s ease-in-out infinite;
+}
+@keyframes scrollDrop{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1;transform:scaleY(1)}100%{opacity:0}}
+
+@keyframes fadeD{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeR{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:translateX(0)}}
+
+/* ══════════════════════════════════════
+   ABOUT
+══════════════════════════════════════ */
+#about{background:var(--bg-card)}
+
+/* Decorative band */
+#about::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--yellow),transparent);
+}
+#about::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(192,57,43,.4),transparent);
+}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+
+.about-img-side{position:relative}
+.about-frame{
+  width:100%;aspect-ratio:4/5;border-radius:var(--radius-lg);
+  background:linear-gradient(145deg,var(--burgundy-dark),var(--bg-card2),var(--burgundy));
+  border:1px solid var(--border);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;
+  position:relative;
+}
+.about-frame::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%,rgba(245,197,24,.06) 0%,transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(245,197,24,0.05)'/%3E%3C/svg%3E");
+  background-size:auto,40px 40px;
+}
+.about-frame-icon{font-size:5rem;opacity:.35;position:relative;z-index:1;animation:iconBob 3s ease-in-out infinite}
+@keyframes iconBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.about-frame-text{
+  font-family:var(--font-display);font-size:1.2rem;
+  color:var(--yellow);opacity:.5;letter-spacing:.12em;position:relative;z-index:1;
+}
+
+.about-badge{
+  position:absolute;bottom:-18px;right:-18px;
+  background:linear-gradient(135deg,var(--yellow),var(--yellow-deep));
+  color:var(--bg-dark);border-radius:var(--radius);
+  padding:18px 22px;text-align:center;
+  box-shadow:0 8px 28px rgba(245,197,24,.28);
+}
+.about-badge strong{display:block;font-family:var(--font-display);font-size:2rem;font-weight:800;line-height:1}
+.about-badge span{font-size:.67rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+
+.about-text p{color:var(--text-warm);font-size:.97rem;line-height:1.9;margin-bottom:18px}
+.about-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.about-tag{
+  background:rgba(109,26,42,.25);border:1px solid rgba(109,26,42,.45);
+  border-radius:50px;padding:8px 18px;font-size:.78rem;
+  color:var(--text-warm);transition:all .4s var(--ease);cursor:default;
+}
+.about-tag:hover{background:rgba(245,197,24,.08);border-color:var(--border-hover);color:var(--yellow)}
+
+/* ══════════════════════════════════════
+   MENU / SERVICES
+══════════════════════════════════════ */
+#services{background:var(--bg-dark)}
+.services-head{text-align:center;margin-bottom:60px}
+.services-head .section-label{justify-content:center}
+.services-head .section-label::before{display:none}
+.services-head .section-sub{margin:0 auto}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+
+.svc-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:36px 28px;
+  transition:all .45s var(--ease);position:relative;overflow:hidden;cursor:pointer;
+}
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--yellow),transparent);
+  opacity:0;transition:opacity .4s ease;
+}
+.svc-card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 110%,rgba(245,197,24,.05) 0%,transparent 70%);
+  opacity:0;transition:opacity .4s ease;
+}
+.svc-card:hover{
+  border-color:var(--border-hover);
+  transform:translateY(-8px);
+  box-shadow:var(--shadow-card),var(--shadow-gold);
+}
+.svc-card:hover::before,.svc-card:hover::after{opacity:1}
+
+.svc-icon{
+  width:58px;height:58px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;font-size:1.6rem;
+  background:rgba(245,197,24,.07);border:1px solid rgba(245,197,24,.13);
+  transition:all .4s var(--ease);position:relative;z-index:1;
+}
+.svc-card:hover .svc-icon{background:rgba(245,197,24,.14);transform:scale(1.06)}
+
+.svc-name{
+  font-family:var(--font-display);font-size:1.35rem;font-weight:700;
+  color:var(--text-light);margin-bottom:12px;position:relative;z-index:1;
+}
+.svc-name-tamil{
+  font-size:.72rem;letter-spacing:.1em;color:var(--text-muted);
+  margin-bottom:14px;display:block;position:relative;z-index:1;
+}
+.svc-desc{
+  font-size:.88rem;color:var(--text-warm);line-height:1.8;
+  margin-bottom:22px;position:relative;z-index:1;
+}
+.svc-price{
+  font-family:var(--font-display);font-size:1.3rem;font-weight:700;
+  color:var(--yellow);position:relative;z-index:1;
+}
+.svc-price span{font-size:.72rem;font-family:var(--font-body);color:var(--text-muted);font-weight:400}
+
+/* ══════════════════════════════════════
+   WHY CHOOSE US
+══════════════════════════════════════ */
+#why{background:var(--bg-card);overflow:hidden}
+#why::before,#why::after{
+  content:'';position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--yellow),transparent);
+}
+#why::before{top:0}#why::after{bottom:0}
+
+.why-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+
+.why-features{display:flex;flex-direction:column;gap:20px;margin-top:36px}
+.why-feat{
+  display:flex;gap:18px;align-items:flex-start;
+  padding:22px 20px;
+  background:rgba(245,197,24,.03);border:1px solid var(--border);
+  border-radius:var(--radius);transition:all .4s var(--ease);
+}
+.why-feat:hover{
+  background:rgba(245,197,24,.06);border-color:var(--border-hover);
+  transform:translateX(8px);
+}
+.why-feat-icon{
+  width:44px;height:44px;flex-shrink:0;border-radius:12px;
+  background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.14);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.why-feat-title{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--text-light);margin-bottom:5px}
+.why-feat-text{font-size:.85rem;color:var(--text-warm);line-height:1.7}
+
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stat-block{
+  background:var(--bg-dark);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:32px 28px;
+  position:relative;overflow:hidden;transition:all .4s var(--ease);text-align:center;
+}
+.stat-block::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--yellow),var(--red));
+  opacity:0;transition:opacity .4s ease;
+}
+.stat-block:hover{border-color:var(--border-hover);transform:translateY(-5px);box-shadow:var(--shadow-card)}
+.stat-block:hover::before{opacity:1}
+.stat-num{
+  font-family:var(--font-display);font-size:3rem;font-weight:800;
+  color:var(--yellow);line-height:1;margin-bottom:8px;
+}
+.stat-num sup{font-size:1.3rem}
+.stat-label{font-size:.78rem;color:var(--text-muted);letter-spacing:.06em;line-height:1.4}
+
+/* ══════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════ */
+#testimonials{background:var(--bg-dark)}
+.testi-head{text-align:center;margin-bottom:52px}
+.testi-head .section-label{justify-content:center}
+.testi-head .section-label::before{display:none}
+
+.slider-wrap{position:relative;overflow:hidden}
+.slider-track{display:flex;transition:transform .7s var(--ease)}
+
+.testi-card{
+  flex:0 0 calc(33.33% - 16px);margin-right:24px;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:36px 30px;position:relative;
+  transition:all .4s var(--ease);
+}
+.testi-card::before{
+  content:'"';position:absolute;top:16px;right:22px;
+  font-family:var(--font-display);font-size:5.5rem;
+  color:rgba(245,197,24,.06);line-height:1;pointer-events:none;
+}
+.testi-card.active{border-color:var(--border-hover);box-shadow:var(--shadow-card),var(--shadow-gold)}
+
+.testi-stars{display:flex;gap:3px;margin-bottom:16px}
+.tstar{color:var(--yellow);font-size:.85rem}
+.testi-text{font-size:.92rem;color:var(--text-warm);line-height:1.85;font-style:italic;margin-bottom:24px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.author-av{
+  width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--yellow),var(--red));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1rem;font-weight:700;color:#1A0A0D;
+}
+.author-name{font-weight:600;font-size:.88rem;color:var(--text-light)}
+.author-loc{font-size:.72rem;color:var(--text-muted);margin-top:2px}
+.testi-dish{
+  position:absolute;top:16px;left:16px;
+  background:rgba(109,26,42,.3);border:1px solid rgba(109,26,42,.4);
+  border-radius:50px;padding:4px 10px;font-size:.65rem;color:var(--red-bright);letter-spacing:.08em;
+}
+
+.slider-controls{
+  display:flex;align-items:center;justify-content:center;gap:14px;margin-top:36px;
+}
+.sl-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--bg-card);border:1px solid var(--border);
+  color:var(--text-warm);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .35s var(--ease);font-size:1rem;
+}
+.sl-btn:hover{background:rgba(245,197,24,.08);border-color:var(--border-hover);color:var(--yellow)}
+.sl-dots{display:flex;gap:8px}
+.sl-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--text-muted);cursor:pointer;transition:all .35s var(--ease);
+}
+.sl-dot.active{background:var(--yellow);width:22px;border-radius:4px}
+
+/* ══════════════════════════════════════
+   GALLERY
+══════════════════════════════════════ */
+#gallery{background:var(--bg-card)}
+#gallery::before,#gallery::after{
+  content:'';position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(192,57,43,.4),transparent);
+}
+#gallery::before{top:0}#gallery::after{bottom:0}
+
+.gallery-head{text-align:center;margin-bottom:52px}
+.gallery-head .section-label{justify-content:center}
+.gallery-head .section-label::before{display:none}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(2,240px);
+  gap:14px;
+}
+.gallery-item{border-radius:var(--radius);overflow:hidden;cursor:pointer;position:relative}
+.gallery-item:first-child{grid-column:span 2}
+.gallery-inner{width:100%;height:100%;transition:transform .6s var(--ease);position:relative}
+.gallery-item:hover .gallery-inner{transform:scale(1.06)}
+
+.g-bg{
+  width:100%;height:100%;border-radius:var(--radius);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:10px;border:1px solid var(--border);
+}
+.g1{background:linear-gradient(135deg,#2D0A0F,#4A1220)}
+.g2{background:linear-gradient(135deg,#1A0A05,#3D1505)}
+.g3{background:linear-gradient(135deg,#1A150A,#3D2D10)}
+.g4{background:linear-gradient(135deg,#0A1A0F,#0F3018)}
+.g5{background:linear-gradient(135deg,#1A0A1A,#351035)}
+
+.g-icon{font-size:2.8rem;opacity:.28}
+.g-lbl{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted)}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 35%,rgba(26,10,13,.9) 100%);
+  opacity:0;transition:opacity .4s ease;
+  display:flex;align-items:flex-end;padding:20px;border-radius:var(--radius);
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.g-ov-title{font-family:var(--font-display);font-size:1.1rem;color:var(--text-light);font-weight:700}
+.g-ov-sub{font-size:.7rem;color:var(--yellow);margin-top:4px;letter-spacing:.08em}
+
+/* ══════════════════════════════════════
+   CONTACT
+══════════════════════════════════════ */
+#contact{background:var(--bg-dark)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start}
+
+.contact-detail{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px}
+.c-icon{
+  width:44px;height:44px;flex-shrink:0;border-radius:12px;
+  background:rgba(245,197,24,.07);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  transition:all .4s var(--ease);
+}
+.contact-detail:hover .c-icon{background:rgba(245,197,24,.12);border-color:var(--border-hover)}
+.c-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+.c-val{font-size:.92rem;color:var(--text-light);line-height:1.5}
+
+.map-box{
+  margin-top:28px;height:170px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--burgundy-dark),#0D1A0A);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:8px;overflow:hidden;position:relative;
+}
+.map-box::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(245,197,24,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(245,197,24,.03) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.map-pin{font-size:2.2rem;position:relative;z-index:1;animation:pinBob 2s ease-in-out infinite}
+@keyframes pinBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.map-txt{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);position:relative;z-index:1}
+
+.form-wrap{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:40px 36px;position:relative;
+}
+.form-wrap::before{
+  content:'';position:absolute;top:0;left:36px;right:36px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(245,197,24,.3),transparent);
+}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-group{margin-bottom:18px}
+.f-group label{
+  display:block;font-size:.68rem;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:7px;
+}
+.f-group input,.f-group select,.f-group textarea{
+  width:100%;background:rgba(255,255,255,.03);
+  border:1px solid var(--border);border-radius:10px;
+  padding:13px 15px;font-family:var(--font-body);font-size:.88rem;
+  color:var(--text-light);outline:none;
+  transition:border-color .3s ease,box-shadow .3s ease;-webkit-appearance:none;
+}
+.f-group select option{background:var(--bg-card)}
+.f-group textarea{resize:vertical;min-height:90px}
+.f-group input::placeholder,.f-group textarea::placeholder{color:var(--text-muted)}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{
+  border-color:rgba(245,197,24,.38);box-shadow:0 0 0 3px rgba(245,197,24,.05);
+}
+.f-submit{width:100%;justify-content:center;padding:17px;font-size:.875rem}
+.f-note{font-size:.7rem;color:var(--text-muted);text-align:center;margin-top:10px}
+
+/* Hours table */
+.hours-table{margin-top:28px}
+.hours-row{
+  display:flex;justify-content:space-between;
+  padding:9px 0;border-bottom:1px solid var(--border);
+}
+.hours-row:last-child{border-bottom:none}
+.hours-day{font-size:.82rem;color:var(--text-muted)}
+.hours-time{font-size:.82rem;color:var(--text-warm);font-weight:500}
+.hours-closed{color:var(--red)!important}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer{
+  background:var(--bg-card);
+  border-top:1px solid var(--border);
+  padding:60px 0 0;
+}
+.footer-main{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:44px;margin-bottom:48px;
+}
+.footer-brand .nav-logo-text{font-size:1.1rem;margin-bottom:14px;display:block}
+.footer-brand .nav-logo-text span{display:block}
+.footer-desc{font-size:.875rem;color:var(--text-muted);line-height:1.75;max-width:230px;margin-top:12px}
+.f-social{display:flex;gap:10px;margin-top:20px}
+.f-social-btn{
+  width:37px;height:37px;border-radius:10px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;
+  transition:all .4s var(--ease);
+}
+.f-social-btn:hover{background:rgba(245,197,24,.08);border-color:var(--border-hover);transform:translateY(-3px)}
+
+.f-col-title{
+  font-size:.68rem;text-transform:uppercase;letter-spacing:.18em;
+  color:var(--text-light);font-weight:500;margin-bottom:18px;
+}
+.f-links{display:flex;flex-direction:column;gap:11px}
+.f-links a{font-size:.85rem;color:var(--text-muted);transition:color .3s ease}
+.f-links a:hover{color:var(--yellow)}
+
+.footer-bottom{
+  border-top:1px solid var(--border);padding:20px 0;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+}
+.f-copy{font-size:.76rem;color:var(--text-muted)}
+.f-legal{display:flex;gap:20px}
+.f-legal a{font-size:.76rem;color:var(--text-muted);transition:color .3s ease}
+.f-legal a:hover{color:var(--yellow)}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr;gap:56px;padding-top:36px}
+  .hero-visual{max-width:460px;margin:0 auto}
+  .about-grid{grid-template-columns:1fr;gap:44px}
+  .about-frame{aspect-ratio:16/9}
+  .about-img-side{max-width:400px}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .why-inner{grid-template-columns:1fr;gap:44px}
+  .contact-grid{grid-template-columns:1fr;gap:44px}
+  .footer-main{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-rows:repeat(3,200px)}
+  .testi-card{flex:0 0 calc(50% - 16px)}
+}
+@media(max-width:768px){
+  :root{--nav-h:62px}
+  .section{padding:76px 0}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero-headline{font-size:2.5rem}
+  .services-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gallery-item:first-child{grid-column:span 2}
+  .testi-card{flex:0 0 calc(100% - 24px)}
+  .f-row{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr;gap:32px}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .float-card-1,.float-card-2{display:none}
+  .form-wrap{padding:28px 22px}
+}
+@media(max-width:480px){
+  .container{padding:0 18px}
+  .hero-content{padding:0 18px}
+  .hero-headline{font-size:2.1rem}
+  .hero-actions{flex-direction:column}
+  .btn{width:100%;justify-content:center}
+  .section-title{font-size:1.9rem}
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-item:first-child{grid-column:span 1}
+  .stats-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── LOADER ── -->
+<div id="loader">
+  <div class="loader-bowl">🍲</div>
+  <div class="loader-name">Sree Kochai Mansatti Varuval</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast">
+  <span style="font-size:1.2rem">✅</span> Message sent! We'll call you back soon.
+</div>
+
+<!-- ── BACK TO TOP ── -->
+<button id="back-top" title="Back to top" aria-label="Back to top">↑</button>
+
+<!-- ══════════════════════════════════
+     NAVBAR
+══════════════════════════════════ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="Home">
+      <div class="nav-logo-icon">🍛</div>
+      <div class="nav-logo-text">
+        Sree Kochai
+        <span>Mansatti Varuval</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Menu</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li>
+        <a href="#contact" class="btn btn-primary nav-reserve">
+          <span>Reserve Table</span>
+        </a>
+      </li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <a href="#about" class="m-link">About</a>
+  <a href="#services" class="m-link">Menu</a>
+  <a href="#why" class="m-link">Why Us</a>
+  <a href="#testimonials" class="m-link">Reviews</a>
+  <a href="#gallery" class="m-link">Gallery</a>
+  <a href="#contact" class="m-link">Contact</a>
+</div>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="spice-orb orb-a"></div>
+  <div class="spice-orb orb-b"></div>
+  <div class="spice-orb orb-c"></div>
+
+  <div class="hero-content">
+    <!-- Text -->
+    <div class="hero-text">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        Authentic Chettinad &amp; South Indian Cuisine
+      </div>
+
+      <h1 class="hero-headline">
+        Sree Kochai<br>
+        <span class="line-yellow">Mansatti</span>
+        <span class="line-red">Varuval</span>
+      </h1>
+
+      <p class="hero-tagline">
+        Every bite carries the fire of generations — bold spices, slow-cooked gravies, and
+        the irreplaceable taste of our homeland. Come for the flavour, stay for the soul.
+      </p>
+
+      <div class="hero-spices">
+        <span class="spice-tag">🌶 Pepper Chicken</span>
+        <span class="spice-tag">🍖 Mutton Varuval</span>
+        <span class="spice-tag">🦐 Prawn Masala</span>
+        <span class="spice-tag">🐟 Fish Fry</span>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-primary">
+          <span>View Our Menu</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#contact" class="btn btn-outline">Reserve a Table</a>
+      </div>
+    </div>
+
+    <!-- Visual Card -->
+    <div class="hero-visual">
+      <!-- Float cards -->
+      <div class="float-card float-card-1">
+        <div class="fc-icon">⭐</div>
+        <div class="fc-num">4.9</div>
+        <div class="fc-txt">Google Rating</div>
+      </div>
+
+      <div class="hero-plate-card">
+        <div class="plate-emoji-row">
+          <div class="plate-big-emoji">🍛</div>
+          <div class="plate-badge-live">Open Now</div>
+        </div>
+
+        <div class="menu-preview">
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-icon">🥩</div>
+              <div>
+                <div class="menu-name">Mansatti Varuval</div>
+                <div class="menu-sub">Dry spicy meat fry — signature</div>
+              </div>
+            </div>
+            <div class="menu-price">₹280</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-icon">🍗</div>
+              <div>
+                <div class="menu-name">Pepper Chicken Dry</div>
+                <div class="menu-sub">Black pepper &amp; curry leaf fry</div>
+              </div>
+            </div>
+            <div class="menu-price">₹220</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-left">
+              <div class="menu-icon">🐟</div>
+              <div>
+                <div class="menu-name">Vanjaram Fish Fry</div>
+                <div class="menu-sub">King fish, chettinad masala</div>
+              </div>
+            </div>
+            <div class="menu-price">₹320</div>
+          </div>
+        </div>
+
+        <hr class="menu-divider"/>
+
+        <div class="plate-footer-row">
+          <div class="plate-rating">
+            <div class="stars-mini">★★★★★</div>
+            <div class="rating-num">4.9 (1.2k reviews)</div>
+          </div>
+          <div class="plate-orders">2,400+ orders/month</div>
+        </div>
+      </div>
+
+      <div class="float-card float-card-2">
+        <div class="fc-icon">🔥</div>
+        <div class="fc-num">10+</div>
+        <div class="fc-txt">Yrs of Tradition</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ABOUT
+══════════════════════════════════ -->
+<section id="about" class="section" aria-label="About us">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-side reveal-left">
+        <div class="about-frame">
+          <div class="about-frame-icon">🍲</div>
+          <div class="about-frame-text">Since 2014</div>
+        </div>
+        <div class="about-badge">
+          <strong>10<sup style="font-size:.9rem">+</sup></strong>
+          <span>Years of<br>Authentic Taste</span>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">Cooking from the<br><em>Heart of Tamil Nadu</em></h2>
+
+        <p>
+          <strong style="color:var(--text-light)">Sree Kochai Mansatti Varuval</strong> was born from a grandmother's kitchen —
+          a place where spices weren't measured, they were felt. For over a decade, we've been
+          bringing the unapologetic fire of Chettinad and traditional South Indian non-vegetarian
+          cooking to every plate we serve.
+        </p>
+        <p>
+          Our recipes are crafted using freshly ground masalas, hand-selected cuts of meat, and
+          slow-cooking techniques passed down through generations. From our legendary
+          <em style="color:var(--yellow)">Mansatti Varuval</em> to fiery Pepper Chicken and
+          succulent Prawn Masala — every dish is a celebration of bold, unapologetic flavour.
+        </p>
+        <p>
+          We believe food is love made visible. Walk in hungry, leave happy — that's our
+          only promise.
+        </p>
+
+        <div class="about-tags">
+          <span class="about-tag">🌶 Chettinad Recipes</span>
+          <span class="about-tag">🧄 Fresh Masalas Daily</span>
+          <span class="about-tag">🔥 Slow-Cooked Gravies</span>
+          <span class="about-tag">🥩 Premium Meat Cuts</span>
+          <span class="about-tag">🏡 Family Ambiance</span>
+          <span class="about-tag">🛵 Home Delivery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     MENU / SERVICES
+══════════════════════════════════ -->
+<section id="services" class="section" aria-label="Our menu">
+  <div class="container">
+    <div class="services-head">
+      <div class="section-label reveal">Our Specialities</div>
+      <h2 class="section-title reveal d1">Dishes That Define <em>Us</em></h2>
+      <p class="section-sub reveal d2">
+        Every item on our menu is a labour of love — prepared fresh daily with traditional
+        Chettinad spices and techniques that no shortcut can replicate.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="svc-card reveal d1">
+        <div class="svc-icon">🥩</div>
+        <h3 class="svc-name">Mansatti Varuval</h3>
+        <span class="svc-name-tamil">மான்சத்தி வறுவல்</span>
+        <p class="svc-desc">
+          Our crown jewel. Tender mutton or beef pieces slow-roasted in freshly ground black
+          pepper, chettinad masala, and crispy curry leaves. Dry, bold, unforgettable.
+        </p>
+        <div class="svc-price">From ₹280 <span>/ serving</span></div>
+      </div>
+
+      <div class="svc-card reveal d2">
+        <div class="svc-icon">🍗</div>
+        <h3 class="svc-name">Pepper Chicken</h3>
+        <span class="svc-name-tamil">மிளகு சிக்கன்</span>
+        <p class="svc-desc">
+          Farm-fresh chicken wok-tossed with cracked black pepper, fennel, and a secret
+          blend of 12 dry spices. A fiery dry fry that pairs perfectly with our parotta.
+        </p>
+        <div class="svc-price">From ₹220 <span>/ serving</span></div>
+      </div>
+
+      <div class="svc-card reveal d3">
+        <div class="svc-icon">🦐</div>
+        <h3 class="svc-name">Prawn Masala</h3>
+        <span class="svc-name-tamil">இறால் மசாலா</span>
+        <p class="svc-desc">
+          Fresh tiger prawns simmered in a rich, tangy chettinad gravy with tamarind,
+          coconut, and whole spices. Best enjoyed with steaming hot rice.
+        </p>
+        <div class="svc-price">From ₹340 <span>/ serving</span></div>
+      </div>
+
+      <div class="svc-card reveal d1">
+        <div class="svc-icon">🐟</div>
+        <h3 class="svc-name">Vanjaram Fish Fry</h3>
+        <span class="svc-name-tamil">வஞ்சரம் மீன் வறுவல்</span>
+        <p class="svc-desc">
+          King fish marinated overnight in turmeric, red chilli, and kalpasi, then
+          shallow-fried to a golden crisp. A coastal classic done the Chettinad way.
+        </p>
+        <div class="svc-price">From ₹320 <span>/ serving</span></div>
+      </div>
+
+      <div class="svc-card reveal d2">
+        <div class="svc-icon">🍖</div>
+        <h3 class="svc-name">Mutton Kuzhambu</h3>
+        <span class="svc-name-tamil">மட்டன் குழம்பு</span>
+        <p class="svc-desc">
+          Bone-in mutton slow-cooked for 3 hours in a deeply spiced kuzhambu — earthy,
+          aromatic, and impossibly tender. The comfort food you've been craving.
+        </p>
+        <div class="svc-price">From ₹300 <span>/ serving</span></div>
+      </div>
+
+      <div class="svc-card reveal d3">
+        <div class="svc-icon">🥣</div>
+        <h3 class="svc-name">Biryani &amp; Rice Sets</h3>
+        <span class="svc-name-tamil">பிரியாணி &amp; சாதம்</span>
+        <p class="svc-desc">
+          Fragrant basmati biryani with your choice of chicken, mutton, or prawn.
+          Complete meals served with raita, gravy, and papadam. Comfort in a bowl.
+        </p>
+        <div class="svc-price">From ₹180 <span>/ meal</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     WHY CHOOSE US
+══════════════════════════════════ -->
+<section id="why" class="section" aria-label="Why choose us">
+  <div class="container">
+    <div class="why-inner">
+      <div class="reveal-left">
+        <div class="section-label">Why We're Different</div>
+        <h2 class="section-title">The Taste That <em>Brings<br>You Back</em></h2>
+        <p class="section-sub">We're not a franchise — we're a family. Every dish, every day, crafted with the same care as the very first plate we ever served.</p>
+
+        <div class="why-features">
+          <div class="why-feat">
+            <div class="why-feat-icon">🌶</div>
+            <div>
+              <div class="why-feat-title">Fresh Masalas, Ground Daily</div>
+              <div class="why-feat-text">No ready-made powders. Our masalas are stone-ground every morning for maximum aroma and authentic depth of flavour.</div>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat-icon">🥩</div>
+            <div>
+              <div class="why-feat-title">Premium Meat, Sourced Fresh</div>
+              <div class="why-feat-text">We source our meat from trusted local butchers daily — no frozen stock, no compromise. You taste the difference.</div>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="why-feat-icon">👨‍🍳</div>
+            <div>
+              <div class="why-feat-title">Generations of Culinary Heritage</div>
+              <div class="why-feat-text">Our head chef carries recipes handed down across three generations — techniques you simply can't learn from a cookbook.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid reveal-right">
+        <div class="stat-block">
+          <div class="stat-num">10<sup>+</sup></div>
+          <div class="stat-label">Years Serving<br>Authentic Flavours</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">50<sup>k+</sup></div>
+          <div class="stat-label">Happy Customers<br>Served</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">4.9<sup>★</sup></div>
+          <div class="stat-label">Average Google<br>Review Rating</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">30<sup>+</sup></div>
+          <div class="stat-label">Menu Items<br>Crafted Fresh Daily</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════ -->
+<section id="testimonials" class="section" aria-label="Customer reviews">
+  <div class="container">
+    <div class="testi-head">
+      <div class="section-label reveal">What People Say</div>
+      <h2 class="section-title reveal d1">Loved by <em>Food Lovers</em></h2>
+    </div>
+
+    <div class="slider-wrap reveal">
+      <div class="slider-track" id="sliderTrack">
+
+        <div class="testi-card active">
+          <div class="testi-dish">Mansatti Varuval</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"I've eaten across Tamil Nadu and I can honestly say the Mansatti Varuval here is the best dry fry I have ever had. The pepper is bold, the meat is melt-in-mouth. I drive 20 km just for this."</p>
+          <div class="testi-author">
+            <div class="author-av">SK</div>
+            <div>
+              <div class="author-name">Selvam Krishnan</div>
+              <div class="author-loc">Coimbatore</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-dish">Pepper Chicken</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"The pepper chicken here is on another level — crispy outside, juicy inside. My whole family comes here every Sunday. The ambiance is warm and the staff treat you like guests at home."</p>
+          <div class="testi-author">
+            <div class="author-av">PM</div>
+            <div>
+              <div class="author-name">Priya Muthusamy</div>
+              <div class="author-loc">Chennai</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-dish">Mutton Kuzhambu</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Ate their mutton kuzhambu with parotta and it reminded me of my mother's cooking. Deeply spiced, bone-in pieces, rich gravy — this is the kind of food that makes you emotional. Truly exceptional."</p>
+          <div class="testi-author">
+            <div class="author-av">RV</div>
+            <div>
+              <div class="author-name">Rajesh Venkataraman</div>
+              <div class="author-loc">Madurai</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-dish">Vanjaram Fish Fry</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"The Vanjaram fish fry is perfectly marinated and fried to a gorgeous golden crisp. Not oily at all — the spice coating is phenomenal. Best fish fry in the city by a long margin!"</p>
+          <div class="testi-author">
+            <div class="author-av">AA</div>
+            <div>
+              <div class="author-name">Anitha Arumugam</div>
+              <div class="author-loc">Trichy</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-dish">Biryani</div>
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Ordered the mutton biryani for a family gathering — everyone was raving about it. The rice was perfectly cooked, the meat portions were generous, and the flavour was incredibly authentic. Will order again!"</p>
+          <div class="testi-author">
+            <div class="author-av">KN</div>
+            <div>
+              <div class="author-name">Karthik Nagarajan</div>
+              <div class="author-loc">Kochi</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="slider-controls">
+      <button class="sl-btn" id="slPrev" aria-label="Previous">←</button>
+      <div class="sl-dots" id="slDots"></div>
+      <button class="sl-btn" id="slNext" aria-label="Next">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     GALLERY
+══════════════════════════════════ -->
+<section id="gallery" class="section" aria-label="Food gallery">
+  <div class="container">
+    <div class="gallery-head">
+      <div class="section-label reveal">Our Gallery</div>
+      <h2 class="section-title reveal d1">Food That <em>Speaks</em> for Itself</h2>
+      <p class="section-sub reveal d2" style="margin:0 auto">A visual feast before the real one — our dishes, our kitchen, our love.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <div class="g-bg g1" style="height:100%">
+            <div class="g-icon">🥩</div>
+            <div class="g-lbl">Signature Varuval</div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <div class="g-ov-title">Mansatti Varuval</div>
+              <div class="g-ov-sub">Our best-seller, made fresh every day</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <div class="g-bg g2" style="height:100%">
+            <div class="g-icon">🍗</div>
+            <div class="g-lbl">Pepper Specials</div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <div class="g-ov-title">Pepper Chicken</div>
+              <div class="g-ov-sub">Fiery, crispy, legendary</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <div class="g-bg g3" style="height:100%">
+            <div class="g-icon">🌶</div>
+            <div class="g-lbl">Fresh Masalas</div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <div class="g-ov-title">Stone-Ground Spices</div>
+              <div class="g-ov-sub">The secret to our flavour</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <div class="g-bg g4" style="height:100%">
+            <div class="g-icon">🐟</div>
+            <div class="g-lbl">Sea Specials</div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <div class="g-ov-title">Fish &amp; Prawn Plates</div>
+              <div class="g-ov-sub">Fresh catch, bold masala</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <div class="g-bg g5" style="height:100%">
+            <div class="g-icon">🍛</div>
+            <div class="g-lbl">Biryani &amp; Meals</div>
+          </div>
+          <div class="gallery-overlay">
+            <div>
+              <div class="g-ov-title">Full Meal Combos</div>
+              <div class="g-ov-sub">Rice, biryani &amp; parotta sets</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CONTACT
+══════════════════════════════════ -->
+<section id="contact" class="section" aria-label="Contact us">
+  <div class="container">
+    <div class="section-label reveal">Find Us</div>
+    <h2 class="section-title reveal d1">Visit Us or <em>Order Online</em></h2>
+    <p class="section-sub reveal d2" style="margin-bottom:52px">
+      Walk in, call ahead, or order from the comfort of your home. We're here for you — every meal, every day.
+    </p>
+
+    <div class="contact-grid">
+      <!-- Info -->
+      <div class="reveal-left">
+        <div class="contact-detail">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label">Address</div>
+            <div class="c-val">SF No:141/2C, NH 47 Road, Near Vijaymangalam,<br>Pandiyannager, 1C, Tollgate, Krishnapuram,<br>Erode, Tamil Nadu — 638 056</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-label">Phone</div>
+            <div class="c-val">+91 81100 70222<br>04242 998522</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-icon">✉️</div>
+          <div>
+            <div class="c-label">Email</div>
+            <div class="c-val">hello@sreekochaimansatti.com</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-icon">🛵</div>
+          <div>
+            <div class="c-label">Delivery</div>
+            <div class="c-val">Zomato · Swiggy · Direct Call</div>
+          </div>
+        </div>
+
+        <div class="hours-table">
+          <div style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px">Opening Hours</div>
+          <div class="hours-row"><span class="hours-day">Monday – Thursday</span><span class="hours-time">11:00 AM – 10:30 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Friday – Saturday</span><span class="hours-time">11:00 AM – 11:30 PM</span></div>
+          <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">10:00 AM – 11:00 PM</span></div>
+        </div>
+
+        <div class="map-box">
+          <div class="map-pin">📍</div>
+          <div class="map-txt">Erode, Tamil Nadu, India</div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="form-wrap reveal-right">
+        <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--text-light);margin-bottom:6px">Make a Reservation</div>
+        <div style="font-size:.85rem;color:var(--text-muted);margin-bottom:24px">or send us a message</div>
+
+        <div class="f-row">
+          <div class="f-group">
+            <label>Your Name</label>
+            <input type="text" id="fname" placeholder="Selvam Kumar"/>
+          </div>
+          <div class="f-group">
+            <label>Phone Number</label>
+            <input type="tel" id="fphone" placeholder="+91 98765 43210"/>
+          </div>
+        </div>
+        <div class="f-group">
+          <label>Email Address</label>
+          <input type="email" id="femail" placeholder="you@example.com"/>
+        </div>
+        <div class="f-row">
+          <div class="f-group">
+            <label>Date</label>
+            <input type="date" id="fdate"/>
+          </div>
+          <div class="f-group">
+            <label>Guests</label>
+            <select id="fguests">
+              <option value="">Select...</option>
+              <option>1 – 2 Guests</option>
+              <option>3 – 4 Guests</option>
+              <option>5 – 6 Guests</option>
+              <option>7 – 10 Guests</option>
+              <option>Large Party (10+)</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-group">
+          <label>Preferred Dish / Special Request</label>
+          <textarea id="fmsg" placeholder="e.g. Mansatti Varuval for 4, no extra spice for kids..."></textarea>
+        </div>
+        <button class="btn btn-primary f-submit" id="fSubmit">
+          <span>Book Table / Send Message</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <p class="f-note">🔒 We respect your privacy. No spam, ever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="nav-logo-text">
+          Sree Kochai Mansatti Varuval
+          <span>Authentic Chettinad Cuisine</span>
+        </div>
+        <p class="footer-desc">
+          A family restaurant rooted in tradition, fuelled by passion, and dedicated to serving
+          the most authentic South Indian non-veg flavours you'll ever taste.
+        </p>
+        <div class="f-social">
+          <a href="#" class="f-social-btn" aria-label="Facebook">f</a>
+          <a href="#" class="f-social-btn" aria-label="Instagram">📷</a>
+          <a href="#" class="f-social-btn" aria-label="YouTube">▷</a>
+          <a href="#" class="f-social-btn" aria-label="Zomato">Z</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="f-col-title">Our Menu</div>
+        <ul class="f-links">
+          <li><a href="#services">Mansatti Varuval</a></li>
+          <li><a href="#services">Pepper Chicken</a></li>
+          <li><a href="#services">Prawn Masala</a></li>
+          <li><a href="#services">Fish Fry</a></li>
+          <li><a href="#services">Biryani &amp; Meals</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="f-col-title">Quick Links</div>
+        <ul class="f-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Reservations</a></li>
+          <li><a href="#contact">Bulk Orders</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="f-col-title">Order Online</div>
+        <ul class="f-links">
+          <li><a href="#">Zomato</a></li>
+          <li><a href="#">Swiggy</a></li>
+          <li><a href="#">Direct Call Order</a></li>
+          <li><a href="#">Catering Enquiry</a></li>
+          <li><a href="#">Party Bookings</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="f-copy">© 2025 Sree Kochai Mansatti Varuval. All rights reserved.</div>
+      <div class="f-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="#">FSSAI License</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1600);
+});
+
+/* ── NAVBAR ── */
+const navbar  = document.getElementById('navbar');
+const backTop = document.getElementById('back-top');
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  navbar.classList.toggle('scrolled', y > 60);
+  backTop.classList.toggle('visible', y > 400);
+}, { passive: true });
+
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ── HAMBURGER ── */
+const ham     = document.getElementById('hamburger');
+const mobNav  = document.getElementById('mobileNav');
+
+ham.addEventListener('click', () => {
+  const open = ham.classList.toggle('open');
+  mobNav.classList.toggle('open', open);
+  ham.setAttribute('aria-expanded', open);
+  mobNav.setAttribute('aria-hidden', !open);
+});
+document.querySelectorAll('.m-link').forEach(l => {
+  l.addEventListener('click', () => {
+    ham.classList.remove('open');
+    mobNav.classList.remove('open');
+    ham.setAttribute('aria-expanded', false);
+    mobNav.setAttribute('aria-hidden', true);
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const revEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revEls.forEach(el => revObs.observe(el));
+
+/* ── TESTIMONIAL SLIDER ── */
+const track   = document.getElementById('sliderTrack');
+const cards   = track.querySelectorAll('.testi-card');
+const dotsW   = document.getElementById('slDots');
+const btnP    = document.getElementById('slPrev');
+const btnN    = document.getElementById('slNext');
+
+const VIS     = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+let cur       = 0;
+const max     = cards.length - VIS;
+
+for (let i = 0; i <= max; i++) {
+  const d = document.createElement('div');
+  d.className = 'sl-dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => go(i));
+  dotsW.appendChild(d);
+}
+
+function go(idx) {
+  cur = Math.max(0, Math.min(idx, max));
+  const gap = 24, w = cards[0].offsetWidth + gap;
+  track.style.transform = `translateX(-${cur * w}px)`;
+  cards.forEach((c, i) => c.classList.toggle('active', i === cur));
+  document.querySelectorAll('.sl-dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+}
+
+btnN.addEventListener('click', () => go(cur >= max ? 0 : cur + 1));
+btnP.addEventListener('click', () => go(cur <= 0 ? max : cur - 1));
+
+let auto = setInterval(() => go(cur >= max ? 0 : cur + 1), 4500);
+track.addEventListener('mouseenter', () => clearInterval(auto));
+track.addEventListener('mouseleave', () => { auto = setInterval(() => go(cur >= max ? 0 : cur + 1), 4500); });
+
+let ts = 0;
+track.addEventListener('touchstart', e => { ts = e.touches[0].clientX; }, { passive: true });
+track.addEventListener('touchend', e => {
+  const d = ts - e.changedTouches[0].clientX;
+  if (Math.abs(d) > 50) go(d > 0 ? cur + 1 : cur - 1);
+});
+
+/* ── FORM SUBMIT ── */
+document.getElementById('fSubmit').addEventListener('click', () => {
+  const required = ['fname', 'fphone', 'femail'];
+  let ok = true;
+  required.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      el.style.borderColor = 'rgba(192,57,43,.55)';
+      el.style.boxShadow   = '0 0 0 3px rgba(192,57,43,.07)';
+      ok = false;
+      setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 2600);
+    }
+  });
+  if (!ok) return;
+
+  const btn = document.getElementById('fSubmit');
+  btn.querySelector('span').textContent = 'Sending…';
+  btn.style.opacity = '.7';
+  btn.style.pointerEvents = 'none';
+
+  setTimeout(() => {
+    btn.querySelector('span').textContent = 'Booking Confirmed ✓';
+    btn.style.opacity = '1';
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4200);
+    ['fname','fphone','femail','fdate','fguests','fmsg'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    setTimeout(() => {
+      btn.querySelector('span').textContent = 'Book Table / Send Message';
+      btn.style.pointerEvents = '';
+    }, 2200);
+  }, 1500);
+});
+
+/* ── COUNTER ANIMATION ── */
+function countUp(el, target, suffix, dur = 1600) {
+  let start;
+  const step = ts => {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.innerHTML = (target < 10 ? (e * target).toFixed(1) : Math.floor(e * target)) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const statData = [
+  { val: 10, suf: '<sup>+</sup>' },
+  { val: 50, suf: '<sup>k+</sup>' },
+  { val: 4.9, suf: '<sup>★</sup>' },
+  { val: 30, suf: '<sup>+</sup>' },
+];
+const statBlocks = document.querySelectorAll('.stat-block');
+let counted = false;
+const statObs = new IntersectionObserver(entries => {
+  if (!counted && entries.some(e => e.isIntersecting)) {
+    counted = true;
+    statBlocks.forEach((b, i) => {
+      const numEl = b.querySelector('.stat-num');
+      if (numEl) countUp(numEl, statData[i].val, statData[i].suf);
+    });
+    statObs.disconnect();
+  }
+}, { threshold: 0.25 });
+if (statBlocks.length) statObs.observe(statBlocks[0]);
+
+/* ── PARALLAX ORBS ── */
+document.addEventListener('mousemove', e => {
+  const cx = (e.clientX / window.innerWidth  - 0.5) * 18;
+  const cy = (e.clientY / window.innerHeight - 0.5) * 18;
+  document.querySelectorAll('.spice-orb').forEach((o, i) => {
+    const d = (i + 1) * 0.5;
+    o.style.transform = `translate(${cx * d}px, ${cy * d}px)`;
+  });
+});
+
+/* ── ACTIVE NAV HIGHLIGHT ── */
+const sections = document.querySelectorAll('section[id]');
+const navAs    = document.querySelectorAll('.nav-links a:not(.btn)');
+const secObs   = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navAs.forEach(a => {
+        a.style.color = '';
+        if (a.getAttribute('href') === '#' + e.target.id) a.style.color = 'var(--yellow)';
+      });
+    }
+  });
+}, { rootMargin: '-40% 0px -40% 0px' });
+sections.forEach(s => secObs.observe(s));
+</script>
+</body>
+</html>
